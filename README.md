@@ -1,36 +1,49 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Minimal Next.js + TypeScript Demo
 
-## Getting Started
+This is a beginner-friendly, production-quality Next.js project using TypeScript. It demonstrates the basics of file structure, routing, shared components, and a simple backend API with PostgreSQL.
 
-First, run the development server:
+## Project Structure
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+- `src/app/` — Main app folder. Each subfolder is a route (e.g., `about` for `/about`).
+  - `layout.tsx` — Shared layout for all pages (includes the Navbar).
+  - `page.tsx` — Home page (`/`).
+  - `about/page.tsx` — About page (`/about`).
+  - `globals.css` — Global styles.
+  - `api/` — API routes (backend endpoints, e.g., `/api/names`).
+- `src/components/` — Reusable React components (e.g., `Navbar`).
+- `src/styles/` — CSS files for global and component-specific styles.
+- `.vscode/tasks.json` — VS Code tasks for running and building the app.
+- `.github/copilot-instructions.md` — Custom Copilot instructions for this workspace.
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## How to Run
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+1. **Install dependencies (if not already):**
+   ```bash
+   npm install
+   ```
+2. **Set up your PostgreSQL database:**
+   - Make sure PostgreSQL is running locally (default port: 5432).
+   - Create a database (e.g., `nextjsdemo`).
+   - Set your connection string in the `.env` file:
+     ```
+     DATABASE_URL="postgresql://postgres:<your_password>@localhost:5432/nextjsdemo"
+     ```
+3. **Run Prisma migrations:**
+   ```bash
+   npx prisma migrate dev --name init
+   ```
+4. **Start the development server (serves both frontend and backend):**
+   ```bash
+   npm run dev
+   ```
+5. **Open [http://localhost:3000](http://localhost:3000) in your browser.**
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Features
+- Home page at `/` displays a form to submit first and last names (saved to the database)
+- About page at `/about` with a simple heading
+- Shared layout with a navigation bar
+- Idiomatic, well-commented, beginner-friendly code
 
-## Learn More
+---
 
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+For more details, see comments in each folder and file.
